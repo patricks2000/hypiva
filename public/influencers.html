@@ -283,6 +283,7 @@ nav.open .menubtn span::after{content:"";display:block;width:18px;height:2px;bac
 <link rel="stylesheet" href="/landing/ugc.css?v=3">
 <link rel="stylesheet" href="/landing/influencers.css?v=1">
 <link rel="stylesheet" href="/landing/mag.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Influencer video for Ruby Rose Utrecht","description":"A real TikTok video made by a Dutch creator through Hypiva for restaurant Ruby Rose in Utrecht: a wine tasting with focaccia.","thumbnailUrl":"https://www.hypiva.com/landing/influencer/rubyrose.jpg","contentUrl":"https://www.hypiva.com/landing/influencer/rubyrose.mp4","uploadDate":"2026-11-29T12:00:00+01:00","duration":"PT1M29S","inLanguage":"nl"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"UGC video for Maryve Natural Skin Care","description":"A real UGC video made by a Dutch creator through Hypiva for Maryve Natural Skin Care: a get-ready-with-me with their day and night cream.","thumbnailUrl":"https://www.hypiva.com/landing/ugc/maryve.jpg","contentUrl":"https://www.hypiva.com/landing/ugc/maryve.mp4","uploadDate":"2026-11-21T12:00:00+01:00","duration":"PT1M23S","inLanguage":"nl"}</script>
 </head>
 <body>
@@ -311,7 +312,7 @@ nav.open .menubtn span::after{content:"";display:block;width:18px;height:2px;bac
     <div class="vcards fx-stage" aria-hidden="true"><span class="fx-chip u1" data-nl="Door ons gecheckt" data-fr="Vérifié par nous">Checked by us</span><span class="fx-chip u2" data-nl="Klaar voor je socials en ads" data-fr="Prêt pour vos réseaux et pubs">Ready for socials and ads</span>
         <div class="vc a k1"><div class="top">Following &nbsp;<u>For You</u></div><div class="emo">💄</div><div class="lab"><span data-nl="get ready with me" data-fr="get ready with me">get ready with me</span></div><div class="side">♥<br>💬<br>🔖</div><div class="user">@creator</div></div>
         <div class="vc b k2 real"><video class="vc-vid" src="/landing/ugc/maryve.mp4?v=3" poster="/landing/ugc/maryve.jpg?v=2" muted loop playsinline autoplay preload="metadata"></video><div class="top">Following &nbsp;<u>For You</u></div><div class="side">♥<br>💬<br>🔖</div><div class="user" data-nl="Echte video · Maryve" data-fr="Vraie vidéo · Maryve">Real video · Maryve</div></div>
-        <div class="vc c k3"><div class="top">Following &nbsp;<u>For You</u></div><div class="emo">👟</div><div class="lab"><span data-nl="ik pas mijn nieuwe set" data-fr="j'essaie mon nouvel ensemble">trying on my new set</span></div><div class="side">♥<br>💬<br>🔖</div><div class="user">@creator</div></div>
+        <div class="vc c k3 real"><video class="vc-vid" src="/landing/influencer/rubyrose.mp4?v=1" poster="/landing/influencer/rubyrose.jpg?v=1" muted loop playsinline autoplay preload="metadata"></video><div class="top">Following &nbsp;<u>For You</u></div><div class="side">♥<br>💬<br>🔖</div><div class="user" data-nl="Echte video · Ruby Rose" data-fr="Vraie vidéo · Ruby Rose">Real video · Ruby Rose</div></div>
     </div>
   </div>
 
@@ -467,9 +468,10 @@ nav.open .menubtn span::after{content:"";display:block;width:18px;height:2px;bac
 <script>
 // Play the client video only while it is on screen.
 (function () {
-  var v = document.querySelector('.vc-vid');
-  if (!v || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }).observe(v);
+  if (!('IntersectionObserver' in window)) return;
+  document.querySelectorAll('.vc-vid').forEach(function (v) {
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }).observe(v);
+  });
 })();
 </script>
 </body>
