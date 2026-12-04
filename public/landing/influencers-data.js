@@ -28,6 +28,13 @@ window.HYPIVA_INFLUENCERS = [
       fr: 'Joos est une créatrice pétillante qui fait des vidéos sur ce qu&#39;elle aime : sortir manger et découvrir des adresses lunch, les snacks, la beauté et les soins, la mode et les bijoux, le parfum et le sport.'
     },
     gallery: ['/landing/joos/laugh.webp', '/landing/joos/selfie.webp', '/landing/joos/sport.webp'],
+    // Real videos made through Hypiva, shown on the profile. date = when it went online.
+    videos: [
+      { src: '/landing/influencer/rubyrose.mp4?v=2', poster: '/landing/influencer/rubyrose.jpg?v=1', date: '2026-11-29', duration: 'PT1M40S',
+        label: { en: 'Influencer post · Ruby Rose', nl: 'Influencerpost · Ruby Rose', fr: 'Post d&#39;influence · Ruby Rose' } },
+      { src: '/landing/ugc/maryve.mp4?v=3', poster: '/landing/ugc/maryve.jpg?v=2', date: '2026-11-21', duration: 'PT1M23S',
+        label: { en: 'UGC video · Maryve', nl: 'UGC-video · Maryve', fr: 'Vidéo UGC · Maryve' } }
+    ],
     email: 'joos@hypiva.com', // alias of patrick@hypiva.com, lands under the Gmail label 'Joos'
     tiktok: 'https://www.tiktok.com/@joosie.vdgrint'
   },

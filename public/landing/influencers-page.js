@@ -52,6 +52,9 @@
         (p.tiktok && has(p, 'influencer') ? '<a class="btn ghost" href="' + esc(p.tiktok) + '" target="_blank" rel="noopener">TikTok ↗</a>' : '') + '</div></div>' +
       '</div>' +
       (p.gallery && p.gallery.length ? '<div class="pgal">' + p.gallery.map(function (g, i) { return '<img src="' + esc(g) + '" alt="' + esc(p.name) + '" loading="lazy"' + (i === 0 ? ' class="wide"' : '') + '>'; }).join('') + '</div>' : '') +
+      (p.videos && p.videos.length ? '<div class="pvids"><h2 data-nl="Echte <span class=\'hl\'>video&#39;s.</span>" data-fr="De vraies <span class=\'hl\'>vidéos.</span>">Real <span class="hl">videos.</span></h2><div class="pvgrid">' + p.videos.map(function (v) {
+        return '<figure class="pvid"><video src="' + esc(v.src) + '" poster="' + esc(v.poster) + '" muted loop playsinline controls preload="none"></video><figcaption' + t(v.label) + '</figcaption></figure>';
+      }).join('') + '</div></div>' : '') +
       ways +
       '<div class="final pform" id="contact"><h2 data-nl="Samenwerken <span class=\'hl\'>met ' + esc(p.name) + '?</span>" data-fr="Collaborer <span class=\'hl\'>avec ' + esc(p.name) + ' ?</span>">Work <span class="hl">with ' + esc(p.name) + '?</span></h2>' +
         '<p data-nl="Vertel kort over je merk of zaak en wat je in gedachten hebt. We reageren meestal binnen een dag." data-fr="Présentez brièvement votre marque ou commerce et votre idée. Nous répondons généralement sous un jour.">Tell us briefly about your brand or venue and what you have in mind. We usually reply within a day.</p>' +
@@ -60,6 +63,17 @@
 
   root.HypivaInfluencers = { profileHTML: profileHTML, formHTML: formHTML };
   if (typeof document === 'undefined') return; // used at build time, no page here
+
+  // Profile videos: play muted while on screen, pause when scrolled away.
+  function watchVideos() {
+    if (!('IntersectionObserver' in window)) return;
+    document.querySelectorAll('.pvid video').forEach(function (v) {
+      if (v.dataset.watched) return; v.dataset.watched = '1';
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); }, { threshold: 0.4 }).observe(v);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchVideos); else watchVideos();
+  setTimeout(watchVideos, 1500);
 
   var list = root.HYPIVA_INFLUENCERS || [];
 

@@ -27,6 +27,11 @@ export function influencerPages(dist) {
       '@type': 'Person', name: p.name, description: plain(p.about.en), image, url,
       ...(p.tiktok ? { sameAs: [p.tiktok] } : {}),
       affiliation: { '@type': 'Organization', name: 'Hypiva', url: SITE + '/' } } };
+    // Each real video on the profile also gets VideoObject data, so search engines can show it.
+    const videoLd = (p.videos || []).map((v) => ({ '@context': 'https://schema.org', '@type': 'VideoObject',
+      name: plain(v.label.en) + ' by ' + p.name, description: `A real video by ${p.name}, made through Hypiva: ${plain(v.label.en)}.`,
+      thumbnailUrl: SITE + v.poster.split('?')[0], contentUrl: SITE + v.src.split('?')[0],
+      uploadDate: v.date + 'T12:00:00+01:00', ...(v.duration ? { duration: v.duration } : {}), inLanguage: 'nl' }));
     let html = template
       .replace(/<html lang="en"[^>]*>/, `<html lang="en" data-nl-title="${attr(`${p.name} | Creator bij Hypiva`)}" data-fr-title="${attr(`${p.name} | Créatrice chez Hypiva`)}">`)
       .replace(/<title>[^<]*<\/title>/, `<title>${attr(title)}</title>`)
@@ -34,7 +39,7 @@ export function influencerPages(dist) {
       .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${attr(title)}">`)
       .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${attr(desc)}">`)
       .replace(/<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${image}">\n<meta property="og:type" content="profile">\n<meta property="og:url" content="${url}">\n<meta name="twitter:card" content="summary_large_image">\n<link rel="canonical" href="${url}">`)
-      .replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`)
+      .replace('</head>', [ld, ...videoLd].map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n') + '\n</head>')
       .replace('<div class="wrap pwrap" id="infProfile"></div>', `<div class="wrap pwrap" id="infProfile">${ctx.HypivaInfluencers.profileHTML(p)}</div>`);
     if (!html.includes('class="phero"')) throw new Error('Profile markup missing for ' + p.slug);
     writeFileSync(new URL(`profiles/${p.slug}.html`, dist), html);
